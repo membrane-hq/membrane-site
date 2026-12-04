@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="An agent call reaches the Membrane, is held for operator approval, is approved and released to the model and tools, and a signed, chained receipt is written.">
+  <defs>
+    <filter id="mf-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <style>
+    .mf-label { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.14em; fill: rgba(196, 214, 222, 0.62); }
+    .mf-status { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: 0.12em; }
+    .mf-wire { stroke: rgba(158, 196, 210, 0.28); stroke-width: 1.5; stroke-dasharray: 5 6; }
+    .mf-node { fill: rgba(11, 26, 34, 0.85); stroke: rgba(158, 212, 200, 0.75); stroke-width: 1.5; }
+    .mf-node-ring { fill: none; stroke: rgba(158, 212, 200, 0.28); stroke-width: 1; }
+
+    /* Packet: agent -> gate (hold) -> model. Straight-line travel, 9s loop. */
+    .mf-packet { transform: translateX(500px); fill: #4cc27f; animation: mf-packet-move 9s linear infinite, mf-packet-tone 9s linear infinite; }
+    @keyframes mf-packet-move {
+      0%   { transform: translateX(116px); opacity: 0; }
+      3%   { transform: translateX(116px); opacity: 1; }
+      13%  { transform: translateX(392px); opacity: 1; }
+      38%  { transform: translateX(392px); opacity: 1; }
+      52%  { transform: translateX(684px); opacity: 1; }
+      86%  { transform: translateX(684px); opacity: 1; }
+      92%  { transform: translateX(684px); opacity: 0; }
+      99%  { transform: translateX(116px); opacity: 0; }
+      100% { transform: translateX(116px); opacity: 0; }
+    }
+    @keyframes mf-packet-tone {
+      0%, 12%  { fill: #7dd3a8; }
+      14%, 37% { fill: #e2b34a; }
+      40%, 92% { fill: #4cc27f; }
+      100%     { fill: #7dd3a8; }
+    }
+    .mf-packet-halo { transform: translateX(500px); fill: rgba(76, 194, 127, 0.35); filter: url(#mf-soft); animation: mf-packet-move 9s linear infinite; }
+
+    /* Gate glow states */
+    .mf-gate-amber { opacity: 0; animation: mf-gate-amber 9s linear infinite; }
+    @keyframes mf-gate-amber {
+      0%, 12% { opacity: 0; }
+      15%, 36% { opacity: 0.9; }
+      40%, 100% { opacity: 0; }
+    }
+    .mf-gate-green { opacity: 0; animation: mf-gate-green 9s linear infinite; }
+    @keyframes mf-gate-green {
+      0%, 37% { opacity: 0; }
+      41% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+
+    /* Hold pulse ring at the gate while the call waits */
+    .mf-hold-ring { opacity: 0; animation: mf-hold-ring 9s linear infinite; }
+    @keyframes mf-hold-ring {
+      0%, 13% { opacity: 0; }
+      17% { opacity: 0.85; }
+      21% { opacity: 0.25; }
+      25% { opacity: 0.85; }
+      29% { opacity: 0.25; }
+      33% { opacity: 0.85; }
+      37%, 100% { opacity: 0; }
+    }
+
+    /* Status lines */
+    .mf-st-held { opacity: 0; animation: mf-st-held 9s linear infinite; }
+    @keyframes mf-st-held {
+      0%, 13% { opacity: 0; }
+      16%, 36% { opacity: 1; }
+      39%, 100% { opacity: 0; }
+    }
+    .mf-st-approved { opacity: 0; animation: mf-st-approved 9s linear infinite; }
+    @keyframes mf-st-approved {
+      0%, 38% { opacity: 0; }
+      41%, 55% { opacity: 1; }
+      58%, 100% { opacity: 0; }
+    }
+
+    /* Model node pulse on arrival */
+    .mf-model-pulse { opacity: 0; animation: mf-model-pulse 9s linear infinite; }
+    @keyframes mf-model-pulse {
+      0%, 51% { opacity: 0; }
+      54% { opacity: 0.9; }
+      62% { opacity: 0.15; }
+      68% { opacity: 0.55; }
+      76%, 100% { opacity: 0; }
+    }
+
+    /* Receipt card */
+    .mf-receipt { opacity: 1; animation: mf-receipt 9s linear infinite; }
+    @keyframes mf-receipt {
+      0%, 52% { opacity: 0; }
+      58%, 86% { opacity: 1; }
+      92%, 100% { opacity: 0; }
+    }
+    .mf-receipt-link { stroke-dasharray: 40; stroke-dashoffset: 0; animation: mf-receipt-link 9s linear infinite; }
+    @keyframes mf-receipt-link {
+      0%, 52% { stroke-dashoffset: 40; }
+      66%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mf-packet, .mf-packet-halo, .mf-gate-amber, .mf-gate-green, .mf-hold-ring,
+      .mf-st-held, .mf-st-approved, .mf-model-pulse, .mf-receipt, .mf-receipt-link {
+        animation: none;
+      }
+      .mf-receipt { opacity: 1; }
+      .mf-receipt-link { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <!-- wires -->
+  <line class="mf-wire" x1="116" y1="180" x2="392" y2="180" />
+  <line class="mf-wire" x1="408" y1="180" x2="684" y2="180" />
+  <line class="mf-wire" x1="710" y1="206" x2="710" y2="282" />
+
+  <!-- gate -->
+  <rect x="380" y="92" width="40" height="176" rx="9" fill="rgba(158, 212, 200, 0.10)" filter="url(#mf-soft)" />
+  <rect class="mf-gate-amber" x="380" y="92" width="40" height="176" rx="9" fill="rgba(226, 179, 74, 0.22)" filter="url(#mf-soft)" />
+  <rect class="mf-gate-green" x="380" y="92" width="40" height="176" rx="9" fill="rgba(76, 194, 127, 0.30)" filter="url(#mf-soft)" />
+  <rect x="394" y="96" width="12" height="168" rx="6" fill="rgba(158, 212, 200, 0.85)" />
+  <text class="mf-label" x="400" y="76" text-anchor="middle">MEMBRANE</text>
+
+  <!-- nodes -->
+  <circle class="mf-node-ring" cx="90" cy="180" r="34" />
+  <circle class="mf-node" cx="90" cy="180" r="26" />
+  <text class="mf-label" x="90" y="240" text-anchor="middle">AGENT</text>
+
+  <circle class="mf-node-ring" cx="710" cy="180" r="34" />
+  <circle class="mf-node" cx="710" cy="180" r="26" />
+  <circle class="mf-model-pulse" cx="710" cy="180" r="42" fill="none" stroke="rgba(76, 194, 127, 0.8)" stroke-width="2" />
+  <text class="mf-label" x="710" y="240" text-anchor="middle">MODEL + TOOLS</text>
+
+  <!-- hold pulse ring at the gate -->
+  <circle class="mf-hold-ring" cx="392" cy="180" r="18" fill="none" stroke="#e2b34a" stroke-width="2" />
+
+  <!-- packet -->
+  <circle class="mf-packet-halo" cx="0" cy="180" r="13" />
+  <circle class="mf-packet" cx="0" cy="180" r="7" />
+
+  <!-- status lines -->
+  <text class="mf-status mf-st-held" x="400" y="312" text-anchor="middle" fill="#e2b34a">HELD FOR OPERATOR APPROVAL</text>
+  <text class="mf-status mf-st-approved" x="400" y="312" text-anchor="middle" fill="#4cc27f">APPROVED - RELEASED UNDER THE SIGNED SCOPE</text>
+
+  <!-- receipt card -->
+  <g class="mf-receipt">
+    <rect x="610" y="282" width="176" height="66" rx="8" fill="rgba(11, 26, 34, 0.9)" stroke="rgba(158, 212, 200, 0.55)" stroke-width="1.25" />
+    <text class="mf-label" x="626" y="308" fill="rgba(213, 228, 235, 0.9)">RECEIPT</text>
+    <text class="mf-label" x="626" y="330" style="letter-spacing: 0.06em;">signed &#183; chained</text>
+    <path class="mf-receipt-link" d="M 766 312 h -8 a 5 5 0 0 1 0 -10 h 8 m 6 10 h 8 a 5 5 0 0 0 0 -10 h -8" fill="none" stroke="rgba(158, 212, 200, 0.85)" stroke-width="1.75" transform="translate(-14 6)" />
+  </g>
+</svg>
