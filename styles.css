@@ -854,3 +854,21 @@ a { color: inherit; }
     display: none;
   }
 }
+
+/* Site header: solid, opaque, stays on top while scrolling */
+.site-topbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #061018;
+  border-bottom: 1px solid rgba(232, 240, 244, 0.08);
+  color: #e8f0f4;
+}
+.site-topbar-wrap .site-topbar {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.site-topbar-wrap .brand-mark {
+  height: 2rem;
+  width: 2rem;
+}
