@@ -34,10 +34,11 @@
     </nav>
 
     <div class="hero-inner">
-      <div class="hero-brand">
-        <img class="hero-mark" src="assets/logo.svg" alt="" />
-        <h1 class="brand">The Membrane</h1>
-      </div>
+      <div class="hero-copy">
+        <div class="hero-brand">
+          <img class="hero-mark" src="assets/logo-animated.gif" alt="" />
+          <h1 class="brand">The Membrane</h1>
+        </div>
       <p class="headline">Fail-closed authorization for AI agents with production write access.</p>
       <p class="subhead">Every model and tool call needs a live, signed, time-bounded scope; each action writes a tamper-evident receipt; broken continuity blocks or severs the agent.</p>
       <p class="subhead">Least agency, enforced outside the agent. Every action authorized at runtime, denied by default.</p>
@@ -49,6 +50,11 @@
         <a class="btn btn-ghost" href="#run">Run the local demo</a>
         <a class="btn btn-ghost" href="/operator-dashboard/">Preview operator audit (synthetic)</a>
       </div>
+      </div>
+      <figure class="hero-flow">
+        <img src="assets/membrane-flow.svg" alt="An agent call reaches the Membrane, is held for operator approval, is approved and released to the model and tools, and a signed, chained receipt is written." />
+        <figcaption>An agent call, held for operator approval and released with a signed receipt.</figcaption>
+      </figure>
     </div>
 
     <div class="scroll-cue" aria-hidden="true"><span>Scroll</span></div>
