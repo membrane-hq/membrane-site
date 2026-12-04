@@ -136,7 +136,7 @@
 
     // Narrow screens: keep the chain as a faint backdrop so it stays behind the copy.
     ctx.save();
-    ctx.globalAlpha = 0.22;
+    ctx.globalAlpha = 0.5;
 
     // Chain links
     const positions = nodes.map((n) => nodePos(n.i, time));
