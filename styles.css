@@ -79,21 +79,14 @@ a { color: inherit; }
     linear-gradient(165deg, #061018 0%, #0b1a22 42%, #123040 100%);
 }
 
-.gate-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.85;
-}
-
 .hero-atmosphere {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
     linear-gradient(180deg, transparent 55%, rgba(6, 16, 24, 0.55) 100%),
+    linear-gradient(90deg, rgba(158, 196, 210, 0.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(0deg, rgba(158, 196, 210, 0.06) 1px, transparent 1px) 0 0 / 56px 56px,
     radial-gradient(ellipse 50% 40% at 50% 100%, rgba(12, 107, 98, 0.15), transparent 70%);
 }
 
@@ -776,8 +769,45 @@ a { color: inherit; }
   width: clamp(6rem, 14vw, 9rem);
   flex: none;
   display: block;
-  filter: drop-shadow(0 0 14px rgba(92, 140, 255, 0.65)) drop-shadow(0 0 44px rgba(92, 140, 255, 0.3));
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(92, 140, 255, 0.55), 0 0 44px rgba(92, 140, 255, 0.25);
   animation: rise-in 0.9s var(--ease) both;
+}
+
+/* Hero flow diagram */
+.hero-flow {
+  margin: 2.5rem 0 0;
+}
+.hero-flow .flow-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  display: block;
+  border: 1px solid rgba(232, 240, 244, 0.14);
+  border-radius: 8px;
+  background: rgba(6, 16, 24, 0.45);
+}
+.hero-flow figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  color: rgba(196, 214, 222, 0.6);
+}
+
+@media (min-width: 960px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  .hero-flow {
+    margin: 0;
+  }
+  .hero-flow .flow-canvas {
+    aspect-ratio: 5 / 4.6;
+  }
+  .hero-brand .brand {
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
+  }
 }
 
 /* Hero mark: stack above title on small screens (after .hero-mark so it wins) */
@@ -802,4 +832,43 @@ a { color: inherit; }
   margin: 1.5rem 0 0;
   border-radius: 8px;
   background: #000;
+}
+
+/* Small screens: let the hero grow with its content and stack from the top,
+   so the top bar never sits over the copy (iOS Safari). */
+@media (max-width: 959px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    overflow: clip;
+  }
+  .topbar {
+    flex: none;
+  }
+  .hero-inner {
+    flex: none;
+    justify-content: flex-start;
+  }
+  .scroll-cue {
+    display: none;
+  }
+}
+
+/* Site header: solid, opaque, stays on top while scrolling */
+.site-topbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #061018;
+  border-bottom: 1px solid rgba(232, 240, 244, 0.08);
+  color: #e8f0f4;
+}
+.site-topbar-wrap .site-topbar {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.site-topbar-wrap .brand-mark {
+  height: 2rem;
+  width: 2rem;
 }
