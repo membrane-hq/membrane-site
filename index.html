@@ -52,8 +52,8 @@
       </div>
       </div>
       <figure class="hero-flow">
-        <img src="assets/membrane-flow.svg" alt="An agent call reaches the Membrane, is held for operator approval, is approved and released to the model and tools, and a signed, chained receipt is written." />
-        <figcaption>An agent call, held for operator approval and released with a signed receipt.</figcaption>
+        <canvas class="flow-canvas" role="img" aria-label="Agent calls from four agents converge on the Membrane. Each is checked against its signed scope. Approved calls are released to the model, tools, APIs or databases and a signed receipt is written. Calls outside scope are refused."></canvas>
+        <figcaption>Agent calls are checked at the gate. Approved calls are released with a signed receipt. Calls outside scope are refused.</figcaption>
       </figure>
     </div>
 
@@ -404,6 +404,7 @@ cargo run -p membrane-cli --features demo -- demo</code></pre>
   </footer>
 
   <script src="app.js"></script>
+  <script src="flow.js"></script>
 </body>
 </html>
 
