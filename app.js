@@ -134,6 +134,10 @@
       return;
     }
 
+    // Narrow screens: keep the chain as a faint backdrop so it stays behind the copy.
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+
     // Chain links
     const positions = nodes.map((n) => nodePos(n.i, time));
 
@@ -196,6 +200,8 @@
         ctx.fillText(i === 0 ? "POLICY" : "EVIDENCE", p.x + r + 10, p.y + 3);
       }
     }
+
+    ctx.restore();
 
     // Gate plane — vertical membrane line that "holds" the chain
     const gx = w * 0.48;
