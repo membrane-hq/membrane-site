@@ -785,9 +785,9 @@ a { color: inherit; }
 .hero-flow {
   margin: 2.5rem 0 0;
 }
-.hero-flow img {
+.hero-flow .flow-canvas {
   width: 100%;
-  height: auto;
+  aspect-ratio: 1 / 1.1;
   display: block;
   border: 1px solid rgba(232, 240, 244, 0.14);
   border-radius: 8px;
@@ -808,6 +808,12 @@ a { color: inherit; }
   }
   .hero-flow {
     margin: 0;
+  }
+  .hero-flow .flow-canvas {
+    aspect-ratio: 5 / 4.6;
+  }
+  .hero-brand .brand {
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
   }
 }
 
