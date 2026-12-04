@@ -128,6 +128,12 @@
     }
     ctx.restore();
 
+    // On wide screens the flow diagram occupies the right half; draw only the grid.
+    if (w >= 960) {
+      if (!reduceMotion) raf = requestAnimationFrame(draw);
+      return;
+    }
+
     // Chain links
     const positions = nodes.map((n) => nodePos(n.i, time));
 
